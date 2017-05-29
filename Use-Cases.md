@@ -166,6 +166,7 @@
     * Use Case [004](#004), Get Repos, successful.
     * !TODO The submissions for \<Lab_Name> are moved to ./marker/\<Lab_Name>/ !TODO
     * !TODO The submission files are identified according to the convention \<Team_Name>.s !TODO
+    * !TODO The submission will be in ./marker/\<Lab_Name>/\<Team_Name>/
 * Trigger: 
     * The instructor types "classroom_manager.py -m"
 * Basic Flow: 
@@ -180,6 +181,7 @@
 * Success Guarantees: 
     * The outputs of each team's submission are written to ./marker/outputs/\<Team_Name>
     * The graded files are written to ./marker/results/<Team_Name>
+    * Create a summary file, CSV, team name, pass/fail (%), which cases failed
 
 ## 00N
 ## Title
