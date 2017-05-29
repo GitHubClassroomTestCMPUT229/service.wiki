@@ -1,8 +1,8 @@
 # Use Cases
 
 ## 001
-## Setup the Classroom
-* Title: Setup the Classroom
+## Setup Classroom
+* Title: Setup Classroom
 * Primary Actor: Course Instructor
 * Scope: GitHub Organization
 * Level: User
@@ -39,7 +39,7 @@
 * Scope: GitHub Organization
 * Level: User
 * Preconditions: 
-    * Use Case [001](#001), Setup the Classroom, has been successful.
+    * Use Case [001](#001), Setup Classroom, has been successful.
     * Students taking the course are registered as members of the organization.
     * Students have formed their teams if they are to do so.
     * Students have notified the teaching team about their teams' memberships.
@@ -68,7 +68,8 @@
 * Preconditions:
     * Use Case [002](#002), Setup Teams, successful.
     * The repository used to hold the starter code exists within the organization.
-* Trigger: The instructor distributes the repo by typing "classroom_manager.py -r <Repo_Name> -s"
+* Trigger: 
+    * The instructor distributes the repo by typing "classroom_manager.py -r <Repo_Name> -s"
 * Basic Flow: 
     * The default repo is set to the repo identified by \<Repo_Name>.
     * The list of teams is obtained from the GitHub Organization.
@@ -118,6 +119,24 @@
 * Success Guarantees: 
     * The team identified by \<Team_Name> will contain all its previous members.
     * The team identified by \<Team_Name> will also contain all members identified by  \[\<Organization_Members>].
+
+## 006
+## Delete from Team
+* Title: Delete from Team
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions:
+    * Use Case [002](#002), Setup Teams, successful.
+* Trigger: 
+    * Instructor types "classroom_manager.py -d <Team_Name> [<Organization_Members>]"
+* Basic Flow: 
+    * The manager parses the commandline arguments to determine a team and a list of members.
+    * The manager accesses the GitHub team identified by \<Team_Name>.
+    * The manager removes each user identified on the commandline from that team on GitHub.
+* Success Guarantees: 
+    * Each member identified in \[\<Organization_Members>] will be removed from the team identified by \<Team_Name>.
+
 ## 00N
 ## Title
 * Title:
