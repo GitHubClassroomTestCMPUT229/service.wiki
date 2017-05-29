@@ -1,1 +1,113 @@
 # Use Cases
+
+## 001
+## Setup the Classroom
+* Title: Setup the Classroom
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions: 
+    * The organization exists on GitHub.
+* Trigger: The instructor clones this repo to their computer.
+* Basic Flow:
+    * Navigate to the directory where the repo is cloned.
+    * Start the setup by typing "setup.sh".
+        * This will initialize a virtual environment for Python that can be used to safely install new Python packages without introducing conflicts with the existing Python install.
+        * The script then activates the virtual environment & installs the dependencies listed in requirements.txt.
+        * After installing, the script deactivates the virtual environment.
+    * Obtain an Oauth Token from GitHub.  [Link.](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
+        * The token must be issued for an account that has the authority to perform operations within the organization.
+        * Token Permissions:
+            * Full control of repos
+            * Full control of orgs and teams
+            * Full control of user public keys
+            * Update all user data
+            * Delete repositories
+    * Write the token to the file "git.token".
+        * The .gitignore file should ignore all files matching *.token, keeping the token from being added to the repo and accidentally shared.
+    * Activate the virtual environment by typing "venv source/bin/activate".
+        * The prompt should display (venv) or some similar indication that the environment is active.
+    * Set the default classroom for the manager by typing "classroom_manager.py -o <Org_Name>"
+    * Deactivate the virtual environment by typing "deactivate".
+* Success Guarantees: 
+    * The classroom_manager.py script has access to the organization.
+    
+## 002
+## Setup Teams
+* Title: Setup Teams
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions: 
+    * Use Case [001](#001), Setup the Classroom, has been successful.
+    * Students taking the course are registered as members of the organization.
+    * Students have formed their teams if they are to do so.
+    * Students have notified the teaching team about their teams' memberships.
+    * Class list is in ./class/class.txt
+    * Teams list is in ./class/teams.txt
+* Trigger: 
+    * Instructor sets the teams by typing "classroom_manager.py -t".
+* Basic Flow: 
+    * The script parses the class.txt and teams.txt files to create the teams.
+        * Students may be in more than one group.
+        * Students not identified as a team-member in any team in teams.txt are defaulted to being in teams on their own.  
+    * Team names are generated within the set_teams() method in classroom_manager.py.
+    * Once the team structure of the classroom has been determined, the structure is written to team_defs.json as JSON.
+    * After determining the structure of the teams, the manager creates the teams within the GitHub Organization, and assigns the identified members of the organization to the teams.  
+    * Once the teams are formed on GitHub, the structure of the teams is written to team_defs.csv as comma separated values.
+* Success Guarantees: 
+    * The teams described by class.txt and teams.txt are formed within the GitHub Organization.
+    * The structure is described locally as JSON and CSV
+
+## 003
+## Set Repos
+* Title: Set Repos
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions:
+    * Use Case [002](#002), Setup Teams, successful.
+    * The repository used to hold the starter code exists within the organization.
+* Trigger: The instructor distributes the repo by typing "classroom_manager.py -r <Repo_Name> -s"
+* Basic Flow: 
+    * The default repo is set to the repo identified by \<Repo_Name>.
+    * The list of teams is obtained from the GitHub Organization.
+    * A local clone of the instructor's starter code repo is made.
+    * For each team apart from the Students team, a remote clone of the starter code is made.
+        * First, a new, empty repo is made for the team and named following the convention "<team_name>_<lab_name>"
+        * Then, the remote for the base code is set to the url for this new repo.
+        * The starter code from the base repo is pushed to the new, empty repo.
+        * An early failure in pushing the code may be due to lag time due to the automated nature of the process.  If the push fails, a five second wait is made before trying to push one more time.
+* Success Guarantees:
+    * Each team apart from Students will have a private copy of the starter code in a repo.
+    * All members of each team have the authority to access their repos.
+
+## 004
+## Get Repos
+* Title: Get Repos
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions:
+    * Use Case [003](#003), Set Repos, successful.
+* Trigger: 
+    * The instructor collects the repos by typing "classroom_manager.py -g"
+* Basic Flow: 
+    * The teams are collected from the GitHub Organization.
+    * For each team besides Students, the repo to be collected by the manager is identified following the convention "<Organization_URL>/<Team_Repo_Name>".
+    * Once identified, the repo is cloned into the folder "./<Lab_Name>/<Team_Name>/"
+        * If an earlier version of the repo already exists, this will remove that file tree and replace it with the more current version.
+    * The base code for the repo is cloned into "./<Lab_Name>/instructor/".
+* Success Guarantees: 
+    * Local copies of each team's repo will be found in "./<Lab>/"
+
+## 00N
+## Title
+* Title:
+* Primary Actor:
+* Scope:
+* Level:
+* Preconditions:
+* Trigger: 
+* Basic Flow: 
+* Success Guarantees: 
