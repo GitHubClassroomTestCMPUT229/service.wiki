@@ -102,7 +102,7 @@
         * If an earlier version of the repo already exists, this will remove that file tree and replace it with the more current version.
     * The base code for the repo is cloned into "./<Lab_Name>/instructor/".
 * Success Guarantees: 
-    * Local copies of each team's repo will be found in "./<Lab>/"
+    * Local copies of each team's repo will be found in "./\<Lab>/"
 
 ## 005
 ## Add to Team
