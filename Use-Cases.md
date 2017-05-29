@@ -101,6 +101,23 @@
 * Success Guarantees: 
     * Local copies of each team's repo will be found in "./<Lab>/"
 
+## 005
+## Add to Team
+* Title: Add to Team
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions: 
+    * Use Case [002](#002), Setup Teams, successful.
+* Trigger: 
+    * Instructor types "classroom_manager.py -a <Team_Name> [<Organization_Members>]"
+* Basic Flow: 
+    * The manager parses the commandline arguments to determine a team and a list of members.
+    * The manager accesses the GitHub team identified by \<Team_Name>.
+    * The manager adds each user identified on the commandline to that team on GitHub.
+* Success Guarantees: 
+    * The team identified by \<Team_Name> will contain all its previous members.
+    * The team identified by \<Team_Name> will also contain all members identified by  \[\<Organization_Members>].
 ## 00N
 ## Title
 * Title:
