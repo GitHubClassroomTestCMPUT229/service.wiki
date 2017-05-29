@@ -1,3 +1,3 @@
 Welcome to the service wiki!
 
-[Use Cases]()
+[Use Cases](https://github.com/GitHubClassroomTestCMPUT229/service/wiki/Use-Cases)
