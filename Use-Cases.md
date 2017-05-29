@@ -94,6 +94,8 @@
 * Trigger: 
     * The instructor collects the repos by typing "classroom_manager.py -g"
 * Basic Flow: 
+    * ! TODO: Lookup the deadline for the repo to determine which repo to pull
+    * ! TODO: Find the revision prior to the deadline & pull it.
     * The teams are collected from the GitHub Organization.
     * For each team besides Students, the repo to be collected by the manager is identified following the convention "<Organization_URL>/<Team_Repo_Name>".
     * Once identified, the repo is cloned into the folder "./<Lab_Name>/<Team_Name>/"
@@ -136,6 +138,48 @@
     * The manager removes each user identified on the commandline from that team on GitHub.
 * Success Guarantees: 
     * Each member identified in \[\<Organization_Members>] will be removed from the team identified by \<Team_Name>.
+
+## 007
+## Set Repo Notification
+* Title: Set Repo Notification
+* Primary Actor: Course Instructor
+* Scope: GitHub Organization
+* Level: User
+* Preconditions:
+    * Use Case [003](#003), Set Repos, successful.
+* Trigger: 
+    * Instructor types "classroom_manager.py -n"
+* Basic Flow: 
+    * TODO
+    * Students will be notified that repos have been assigned to them.
+    * Students will be presented with a link to their repo.
+* Success Guarantees: 
+    * Each student will be emailed a notification and link to their repo.
+
+## 008
+## Mark Repos
+* Title: Mark Repos
+* Primary Actor: Course Instructor
+* Scope: Local
+* Level: User
+* Preconditions:
+    * Use Case [004](#004), Get Repos, successful.
+    * !TODO The submissions for \<Lab_Name> are moved to ./marker/\<Lab_Name>/ !TODO
+    * !TODO The submission files are identified according to the convention \<Team_Name>.s !TODO
+* Trigger: 
+    * The instructor types "classroom_manager.py -m"
+* Basic Flow: 
+    * The manager uses a modified version of [spim-grader](https://github.com/stensonowen/spim-grader) to mark the submissions.
+    * The grader gathers a set of inputs to be used as test cases from a file identified according to the convention ./marker/test_cases/\<Lab_Name>
+    * For each input, the grader spawns a subprocess running the SPIM simulator and passes that input to the process.
+    * The output of the simulator is recorded in a file identified according to the convention ./marker/outputs/\<Team_Name>
+        * If the simulator hangs for more than 5 seconds, the process is terminated and an according message is recorded.
+    * Each output file is compared against the expected outputs for the lab.  The expectations are recorded in a file identified according to the convention ./marker/expectations/\<Lab_Name>
+    * The result of each comparison is written to written to a file identified according to the convention ./marker/results/\<Team_Name>.
+    * If each comparison matches, then the test suite is said to have passed.
+* Success Guarantees: 
+    * The outputs of each team's submission are written to ./marker/outputs/\<Team_Name>
+    * The graded files are written to ./marker/results/<Team_Name>
 
 ## 00N
 ## Title
